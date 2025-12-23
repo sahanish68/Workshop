@@ -1,0 +1,298 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App Auth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page" data-screen="auth">
+      <section class="hero">
+        <div class="hero__content">
+          <span class="hero__tag">Todo App</span>
+          <h1>Welcome back, ready to feel on top of your day?</h1>
+          <p>
+            Keep tasks light, clear, and calm. Sign in or create your account to
+            start planning with intention.
+          </p>
+          <div class="hero__stats">
+            <div>
+              <h3>3x</h3>
+              <span>More focus</span>
+            </div>
+            <div>
+              <h3>24/7</h3>
+              <span>Sync ready</span>
+            </div>
+            <div>
+              <h3>100%</h3>
+              <span>Human-friendly</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero__glow"></div>
+      </section>
+
+      <section class="auth">
+        <div class="auth__card">
+          <header class="auth__header">
+            <h2>LetD"?Ts get you in</h2>
+            <p>Pick a mode, then share your details.</p>
+          </header>
+
+          <div class="auth__toggle" role="tablist" aria-label="Auth mode">
+            <button class="toggle is-active" data-target="signin" aria-pressed="true">
+              Sign in
+            </button>
+            <button class="toggle" data-target="signup" aria-pressed="false">
+              Sign up
+            </button>
+          </div>
+
+          <div class="auth__social">
+            <button class="social-btn google" type="button" data-action="google-auth">
+              <span class="social-btn__icon" aria-hidden="true">G</span>
+              Continue with Google
+            </button>
+            <button class="social-btn facebook" type="button" data-action="facebook-auth">
+              <span class="social-btn__icon" aria-hidden="true">f</span>
+              Continue with Facebook
+            </button>
+          </div>
+
+          <div class="auth__divider">
+            <span>or use email</span>
+          </div>
+
+          <form class="auth__form is-visible" data-form="signin">
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                placeholder="you@lovelymail.com"
+                required
+              />
+            </label>
+            <label>
+              Password
+              <input
+                type="password"
+                name="password"
+                placeholder="............"
+                required
+              />
+            </label>
+            <div class="auth__row">
+              <label class="checkbox">
+                <input type="checkbox" />
+                <span>Keep me signed in</span>
+              </label>
+              <a href="#" class="link">Forgot password?</a>
+            </div>
+            <button class="primary" type="submit">Enter my space</button>
+          </form>
+
+          <form class="auth__form" data-form="signup">
+            <label>
+              Full name
+              <input
+                type="text"
+                name="name"
+                placeholder="Avery Parker"
+                required
+              />
+            </label>
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                placeholder="you@lovelymail.com"
+                required
+              />
+            </label>
+            <label>
+              Password
+              <input
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                required
+              />
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" required />
+              <span>I agree to the Terms &amp; Privacy</span>
+            </label>
+            <button class="primary" type="submit">Create my account</button>
+          </form>
+
+          <footer class="auth__footer">
+            <p data-auth-message>
+              By continuing, youD"?Tre joining a gentle, focused planning space.
+            </p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <section class="home hidden" data-screen="home">
+      <header class="home__header">
+        <div>
+          <span class="hero__tag">Your Workspace</span>
+          <h2>Plan your day, your way.</h2>
+          <p>List every task and drop it into the lane that fits.</p>
+        </div>
+        <div class="profile">
+          <div class="profile__avatar" data-profile-avatar>AK</div>
+          <div>
+            <p class="profile__name" data-profile-name>Anish sah</p>
+            <p class="profile__email" data-profile-email>sahanish65@gmail.com</p>
+          </div>
+          <button class="ghost" type="button" data-action="open-profile">
+            Edit
+          </button>
+          <button class="ghost" type="button" data-action="signout">
+            Sign out
+          </button>
+        </div>
+      </header>
+
+      <form class="task__form" data-form="task">
+        <input
+          type="text"
+          name="task"
+          placeholder="Add a task..."
+          required
+        />
+        <select name="lane">
+          <option value="todo">Todo list</option>
+          <option value="backtodo">Back to do</option>
+          <option value="pending">Pending</option>
+          <option value="notdone">Not done</option>
+        </select>
+        <select name="priority">
+          <option value="low">Low priority</option>
+          <option value="medium" selected>Medium priority</option>
+          <option value="high">High priority</option>
+        </select>
+        <button class="primary" type="submit">Add task</button>
+      </form>
+
+      <div class="board">
+        <article class="lane" data-lane="todo">
+          <h3>
+            <span>Todo list</span>
+            <span class="lane__count">0</span>
+          </h3>
+          <div class="lane__actions">
+            <button type="button" class="lane__btn" data-action="export" data-lane="todo">
+              Export
+            </button>
+            <button type="button" class="lane__btn" data-action="import" data-lane="todo">
+              Import
+            </button>
+          </div>
+          <ul></ul>
+        </article>
+        <article class="lane" data-lane="backtodo">
+          <h3>
+            <span>Back to do</span>
+            <span class="lane__count">0</span>
+          </h3>
+          <div class="lane__actions">
+            <button type="button" class="lane__btn" data-action="export" data-lane="backtodo">
+              Export
+            </button>
+            <button type="button" class="lane__btn" data-action="import" data-lane="backtodo">
+              Import
+            </button>
+          </div>
+          <ul></ul>
+        </article>
+        <article class="lane" data-lane="pending">
+          <h3>
+            <span>Pending</span>
+            <span class="lane__count">0</span>
+          </h3>
+          <div class="lane__actions">
+            <button type="button" class="lane__btn" data-action="export" data-lane="pending">
+              Export
+            </button>
+            <button type="button" class="lane__btn" data-action="import" data-lane="pending">
+              Import
+            </button>
+          </div>
+          <ul></ul>
+        </article>
+        <article class="lane" data-lane="notdone">
+          <h3>
+            <span>Not done</span>
+            <span class="lane__count">0</span>
+          </h3>
+          <div class="lane__actions">
+            <button type="button" class="lane__btn" data-action="export" data-lane="notdone">
+              Export
+            </button>
+            <button type="button" class="lane__btn" data-action="import" data-lane="notdone">
+              Import
+            </button>
+          </div>
+          <ul></ul>
+        </article>
+      </div>
+      <input
+        type="file"
+        accept="application/json"
+        class="hidden"
+        data-import-input
+      />
+    </section>
+
+    <div class="modal hidden" data-modal="import" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal__overlay" data-action="close-modal"></div>
+      <div class="modal__content" role="document">
+        <h3>Import tasks</h3>
+        <p>How should we handle tasks already in this lane?</p>
+        <div class="modal__actions">
+          <button class="primary" type="button" data-action="import-replace">Replace</button>
+          <button class="ghost" type="button" data-action="import-append">Append</button>
+          <button class="link" type="button" data-action="close-modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal hidden" data-modal="profile" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal__overlay" data-action="close-profile"></div>
+      <div class="modal__content" role="document">
+        <h3>Edit profile</h3>
+        <form class="profile__form" data-form="profile">
+          <label>
+            Full name
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required />
+          </label>
+          <div class="modal__actions">
+            <button class="primary" type="submit">Save</button>
+            <button class="ghost" type="button" data-action="close-profile">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
